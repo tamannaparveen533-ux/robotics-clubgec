@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "Arduino Bootcamp",
+    "description": "2-day intensive covering sensors, actuators, and building your first autonomous bot.",
+    "date": "2026-03-20",
+    "duration": "2 Days",
+    "seats": "40 Seats",
+    "location": "Room 13",
+    "icon": "fas fa-microchip",
+    "status": "open"
+  },
+  {
+    "id": 2,
+    "title": "RoboWars 2.0",
+    "description": "Inter-college combat robotics competition — design your battle bot and compete for glory.",
+    "date": "2026-04-15",
+    "duration": "1 Day",
+    "seats": "20 Teams",
+    "location": "College Ground",
+    "icon": "fas fa-gamepad",
+    "status": "open"
+  }
+]

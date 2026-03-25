@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact the Robotics Club at GEC West Champaran. Visit Room No. 13, Academic Block.">
+    <title>Contact | Robotics Club – GEC West Champaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo"><span class="icon"><i class="fas fa-robot"></i></span> Robotics Club</a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="coordinators.html">Team</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle"
+                aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="hero-bg"></div>
+        <div class="particles"><span
+                style="left:15%;top:25%"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="container">
+            <h1>Get In <span class="gradient-text">Touch</span></h1>
+            <p>Have a question, project idea, or just want to say hello? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section">
+        <div class="container grid-2" style="gap:3rem;align-items:start">
+
+            <!-- Contact Info -->
+            <div class="reveal">
+                <h2
+                    style="font-family:var(--ff-heading);font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:var(--clr-heading);margin-bottom:1.5rem">
+                    Visit Us
+                </h2>
+                <div class="card" style="margin-bottom:1.5rem;padding:2rem">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-door-open"></i></div>
+                        <div>
+                            <h3 style="margin-bottom:0">Room No. 13</h3>
+                            <p>Academic Block, GEC West Champaran</p>
+                        </div>
+                    </div>
+                    <p style="color:var(--clr-text-dim)">Walk in during college hours — no appointment needed. Our
+                        coordinators and faculty are available to help with your projects, answer questions, or welcome
+                        you to the club.</p>
+                </div>
+
+                <div class="card" style="margin-bottom:1.5rem;padding:2rem">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-user-tie"></i></div>
+                        <div>
+                            <h3 style="margin-bottom:0">Waquar Shahid</h3>
+                            <p>Faculty Incharge</p>
+                        </div>
+                    </div>
+                    <p style="color:var(--clr-text-dim)">For official queries, sponsorships, or institutional
+                        collaborations, please reach out to our faculty incharge through the college administration.</p>
+                </div>
+
+                <div class="card" style="padding:2rem">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h3 style="margin-bottom:0">College Location</h3>
+                            <p>Government Engineering College, West Champaran, Bihar, India</p>
+                        </div>
+                    </div>
+                    <!-- Map Placeholder -->
+                    <div
+                        style="width:100%;height:200px;border-radius:var(--radius-sm);background:var(--clr-surface);border:1px solid var(--clr-border);display:flex;align-items:center;justify-content:center;color:var(--clr-text-dim)">
+                        <div style="text-align:center">
+                            <i class="fas fa-map"
+                                style="font-size:2rem;color:var(--clr-accent);display:block;margin-bottom:.5rem"></i>
+                            <span style="font-size:.9rem"><iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3382.844769546623!2d84.50822317543816!3d26.87370897667045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sgovernment%20engineering%20college%20bettiah!5e1!3m2!1sen!2sin!4v1773401155489!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="reveal">
+                <h2
+                    style="font-family:var(--ff-heading);font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:var(--clr-heading);margin-bottom:1.5rem">
+                    Send a Message
+                </h2>
+                <div class="card" style="padding:2.5rem">
+                    <form action="http://localhost:3000/send-email" method="POST">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"
+                                    style="color:var(--clr-accent);margin-right:.4rem"></i> Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g. Puja Kumari" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"
+                                    style="color:var(--clr-accent);margin-right:.4rem"></i> Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject"><i class="fas fa-tag"
+                                    style="color:var(--clr-accent);margin-right:.4rem"></i> Subject</label>
+                            <input type="text" id="subject" name="subject"
+                                placeholder="Project help, joining club, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment-dots"
+                                    style="color:var(--clr-accent);margin-right:.4rem"></i> Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us what you need..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer section">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4><i class="fas fa-robot"></i> Robotics Club</h4>
+                    <p>Robotics Club of Government Engineering College West Champaran.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="achievements.html">Achievements</a></p>
+                    <p><a href="coordinators.html">Team</a></p>
+                    <p><a href="events.html">Events</a></p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+
+                     <p><i class="fas fa-map-marker-alt"></i> Room 13, Academic Block</p>
+
+                      <p><i class="fas fa-user-tie"></i> Faculty: Waquar Shahid</p>
+                    <p><i class="fas fa-phone"></i> 
+                    <a href="tel:+919973169917">+91 9973169917</a>
+                    </p>
+
+                      <p><i class="fas fa-user"></i> Co-ordinator: Rishabh Kumar Gupta</p>
+                     <p><i class="fas fa-phone"></i>
+                      <a href="tel:+917209680588">+91 7209680588</a>
+                     </p>
+                </div>
+                <div>
+                    <h4>College</h4>
+
+         <p>🏫 Government Engineering College</p>
+         <p>📍 West Champaran, Bihar</p>
+         <p>🌐 <a href="https://gecwc.ac.in" target="_blank">gecwc.ac.in</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Robotics Club, GEC West Champaran</span>
+                <div class="socials">
+                    <a href="https://www.instagram.com/roboticsclubgec?igsh=MThleWxtdTNka3VxZA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

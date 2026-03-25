@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Robotics Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .dashboard-container { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+        .sidebar { background: var(--clr-surface); border-right: 1px solid var(--clr-border); padding: 2rem; position: sticky; top: 0; height: 100vh; }
+        .sidebar h2 { font-family: var(--ff-heading); margin-bottom: 2rem; font-size: 1.5rem; }
+        .nav-menu { display: flex; flex-direction: column; gap: 0.5rem; }
+        .nav-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--clr-text-dim); transition: all 0.3s; cursor: pointer; }
+        .nav-item:hover, .nav-item.active { background: rgba(99, 102, 241, 0.1); color: var(--clr-accent); }
+        
+        .main-content { padding: 3rem; overflow-y: auto; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: var(--clr-card); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--clr-border); }
+        .stat-card h4 { color: var(--clr-text-dim); font-size: 0.85rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-card .value { font-size: 1.8rem; font-weight: 800; font-family: var(--ff-heading); color: var(--clr-heading); }
+
+        .admin-section { background: var(--clr-card); padding: 2rem; border-radius: 16px; border: 1px solid var(--clr-border); margin-bottom: 2rem; display: none; }
+        .admin-section.active { display: block; animation: fadeIn 0.4s ease; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--clr-border); }
+        .data-table th { color: var(--clr-accent); font-weight: 600; font-size: 0.9rem; background: rgba(0,0,0,0.1); }
+        
+        #loader { position: fixed; inset: 0; background: var(--clr-bg); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1024px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-dark">
+    <div id="loader"><h3 class="gradient-text">Verifying Authority...</h3></div>
+
+    <div class="dashboard-container" id="dashboard-ui" style="display: none;">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="gradient-text"><i class="fas fa-robot"></i> Admin</h2>
+            <nav class="nav-menu">
+                <div class="nav-item active" onclick="showSection('overview')"><i class="fas fa-chart-pie"></i> Overview</div>
+                <div class="nav-item" onclick="showSection('students')"><i class="fas fa-users"></i> Manage Students</div>
+                <div class="nav-item" onclick="showSection('attendance')"><i class="fas fa-qrcode"></i> Smart Attendance</div>
+                <div class="nav-item" onclick="location.href='events.html'"><i class="fas fa-calendar-alt"></i> Manage Events</div>
+                <div class="nav-item" onclick="showSection('settings')"><i class="fas fa-cog"></i> System Settings</div>
+                <div class="nav-item" style="margin-top: auto; color: #ef4444;" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="gradient-text" id="welcome-text">System Administrator</h1>
+                    <p class="text-dim">Global Control Center • Robotics Club GECWC</p>
+                </div>
+                <div id="admin-badge" class="badge"></div>
+            </header>
+
+            <!-- OVERVIEW SECTION -->
+            <div id="section-overview" class="admin-section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Registered Students</h4><div class="value" id="stat-students">0</div></div>
+                    <div class="stat-card"><h4>Active Events</h4><div class="value" id="stat-events">0</div></div>
+                    <div class="stat-card"><h4>Today's Attendance</h4><div class="value" id="stat-attendance">0</div></div>
+                    <div class="stat-card"><h4>System Health</h4><div class="value" style="color: #10b981;">100%</div></div>
+                </div>
+
+                <h3>Recent System Activity</h3>
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px dashed var(--clr-border);">
+                    <p class="text-dim"><i class="fas fa-info-circle"></i> No critical alerts. All systems operational.</p>
+                </div>
+            </div>
+
+            <!-- STUDENTS SECTION -->
+            <div id="section-students" class="admin-section">
+                <div class="section-header">
+                    <h3>Student Directory</h3>
+                    <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;"><i class="fas fa-download"></i> Export CSV</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Branch</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ATTENDANCE SECTION -->
+            <div id="section-attendance" class="admin-section">
+                <div class="section-header">
+                    <h3>Smart Attendance Hub</h3>
+                    <button class="btn btn-primary" onclick="copyAttendanceLink()"><i class="fas fa-link"></i> Copy QR Link</button>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Today's Link (QR)</h4>
+                        <p class="text-dim">Share this link or turn it into a QR code for students to scan during the lab session (9 AM - 5 PM).</p>
+                        <div id="today-link" style="margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--clr-border); word-break: break-all; font-family: monospace; color: var(--clr-accent);"></div>
+                    </div>
+                    <div class="card">
+                        <h4>Attendance Records</h4>
+                        <p class="text-dim">Track who is present today. Data is stored securely in Firebase Firestore.</p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="window.open('https://console.firebase.google.com/', '_blank')"><i class="fas fa-external-link-alt"></i> Open Firestore Console</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div id="section-settings" class="admin-section">
+                <h3>Global Configuration</h3>
+                <div style="margin-top: 2rem; display: grid; gap: 2rem;">
+                    <div class="card">
+                        <h4>Security Policy</h4>
+                        <p class="text-dim">Current session timeout: 24 Hours. Rate limiting: 10 attempts / 15 min.</p>
+                    </div>
+                    <div class="card">
+                        <h4>API Integration</h4>
+                        <p class="text-dim">Vercel Deployment: Active. Firestore Connection: Optimal.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3003' : '';
+
+        async function checkAuth() {
+            try {
+                const res = await fetch(`${API_BASE}/api/check-session`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.user.role !== 'admin') {
+                        window.location.href = 'student-dashboard.html';
+                        return;
+                    }
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('dashboard-ui').style.display = 'grid';
+                    document.getElementById('admin-badge').innerHTML = `<i class="fas fa-shield-alt"></i> ${data.user.email}`;
+                    loadAnalytics();
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } catch (e) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/analytics`);
+                const data = await res.json();
+                document.getElementById('stat-students').textContent = data.totalStudents;
+                document.getElementById('stat-events').textContent = data.upcomingEvents;
+            } catch (e) {}
+        }
+
+        async function loadStudents() {
+            const tbody = document.getElementById('students-body');
+            tbody.innerHTML = '<tr><td colspan="5">Loading students...</td></tr>';
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/students`);
+                const students = await res.json();
+                tbody.innerHTML = students.map(s => `
+                    <tr>
+                        <td>${s.name}</td>
+                        <td>${s.email}</td>
+                        <td>${s.branch || 'N/A'}</td>
+                        <td>${new Date(s.createdAt).toLocaleDateString()}</td>
+                        <td><button class="badge" style="cursor:pointer; background: rgba(239,68,68,0.1); color: #ef4444;">Suspend</button></td>
+                    </tr>
+                `).join('') || '<tr><td colspan="5">No students registered yet.</td></tr>';
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="5">Error loading data.</td></tr>';
+            }
+        }
+
+        window.showSection = (section) => {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            document.getElementById(`section-${section}`).classList.add('active');
+            const navItems = document.querySelectorAll('.nav-menu .nav-item');
+            if (section === 'overview') navItems[0].classList.add('active');
+            if (section === 'students') {
+                navItems[1].classList.add('active');
+                loadStudents();
+            }
+            if (section === 'attendance') {
+                navItems[2].classList.add('active');
+                const today = new Date().toISOString().split('T')[0];
+                const link = `${window.location.origin}/attendance.html?date=${today}`;
+                document.getElementById('today-link').textContent = link;
+            }
+            if (section === 'settings') navItems[4].classList.add('active');
+        };
+
+        window.copyAttendanceLink = () => {
+            const link = document.getElementById('today-link').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Attendance link copied to clipboard! You can now generate a QR code from this.');
+            });
+        };
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch(`${API_BASE}/logout`, { method: 'POST' });
+            window.location.href = 'login.html';
+        });
+
+        checkAuth();
+    </script>
+</body>
+</html>

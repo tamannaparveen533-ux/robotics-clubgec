@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Events and workshops by the Robotics Club at GEC West Champaran.">
+    <title>Events & Workshops | Robotics Club – GEC West Champaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo"><span class="icon"><i class="fas fa-robot"></i></span> Robotics Club</a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a><a href="about.html">About</a><a href="achievements.html">Achievements</a>
+                <a href="coordinators.html">Team</a><a href="events.html">Events</a><a href="contact.html">Contact</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle"
+                aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="hero-bg"></div>
+        <div class="particles">
+            <span style="left:15%;top:25%"></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="container">
+            <h1>Events & <span class="gradient-text">Workshops</span></h1>
+            <p>Hands-on learning sessions, competitions, and innovation showcases.</p>
+        </div>
+    </section>
+
+    <!-- EVENT PHOTO SHOWCASE -->
+    <style>
+        .event-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .event-gallery .gallery-item {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            border: 2px solid transparent;
+            background-image: linear-gradient(var(--clr-card), var(--clr-card)), linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .3);
+            transition: transform .35s ease, box-shadow .35s ease;
+            cursor: pointer;
+        }
+
+        .event-gallery .gallery-item:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, .3), 0 8px 32px rgba(0, 0, 0, .4);
+        }
+
+        .event-gallery .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease;
+        }
+
+        .event-gallery .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .event-gallery .gallery-item .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.2rem 1.4rem;
+            background: linear-gradient(to top, rgba(11, 14, 23, .92) 40%, transparent);
+            transform: translateY(100%);
+            transition: transform .35s ease;
+        }
+
+        .event-gallery .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: var(--ff-heading);
+            font-size: .95rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 .25rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, .7);
+            font-size: .82rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        @media (max-width:768px) {
+            .event-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .event-gallery .gallery-item .gallery-overlay {
+                transform: translateY(0);
+                padding: .8rem 1rem;
+            }
+        }
+
+        @media (max-width:480px) {
+            .event-gallery {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+        }
+    </style>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Visual <span class="gradient-text">Gallery</span></h2>
+            <p class="section-sub reveal">A glimpse of our makers in action — building, learning, and innovating together.</p>
+
+            <div class="event-gallery">
+                <!-- Row 1 -->
+                <div class="gallery-item reveal">
+                    <img src="images/induction-program.jpg"
+                        alt="Club induction program with students seated in a classroom">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-users" style="margin-right:.4rem;color:var(--clr-accent)"></i> Induction
+                            Program</h4>
+                        <p>Welcoming new members to the world of robotics & innovation.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/group-discussion.jpg" alt="Students engaged in group discussion around a table">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-comments" style="margin-right:.4rem;color:#10b981"></i> Group
+                            Discussion</h4>
+                        <p>Interactive discussion sessions led by coordinators.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/workshop-session.jpg" alt="Large workshop session with students seated in rows">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-chalkboard-teacher" style="margin-right:.4rem;color:#f59e0b"></i>
+                            Workshop Session</h4>
+                        <p>Students diving deep into embedded systems and hardware.</p>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="gallery-item reveal">
+                    <img src="images/written-test.jpg" alt="Students taking a written assessment during an event">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-pen-fancy" style="margin-right:.4rem;color:#ef4444"></i> Written
+                            Assessment</h4>
+                        <p>Quizzes and written rounds during tech events.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/workshop-discussion.jpg"
+                        alt="Small group of students having an intense discussion">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-lightbulb" style="margin-right:.4rem;color:#8b5cf6"></i> Brainstorming
+                            Session</h4>
+                        <p>Team members brainstorming project ideas together.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/robotics-lab-session.jpg"
+                        alt="Students attending a session in the Robotics Lab with whiteboard">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-robot" style="margin-right:.4rem;color:#06b6d4"></i> Robotics Lab</h4>
+                        <p>Hands-on learning sessions in the Robotics Lab.</p>
+                    </div>
+                </div>
+
+                 <!-- Row 3 -->
+
+                <div class="gallery-item reveal">
+                    <img src="images/waquarsirsesion.jpeg"
+                        alt="Students attending IOT workshop session in the Robotics Lab ">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-robot" style="margin-right:.4rem;color:#06b6d4"></i> IOT workshop session</h4>
+                        <p>Students attending IOT workshop session in the Robotics Lab.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/handson.jpeg"
+                        alt="Students doing hands on practice and Mini Project Demonstration & Valedictory in IOT workshop">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-robot" style="margin-right:.4rem;color:#06b6d4"></i> Hands-on IOT learning</h4>
+                        <p>Students doing hands on practice and Mini Project Demonstration & Valedictory in IOT workshop.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/rafiquesir.jpeg"
+                        alt="Students learning A l& ML applications in robotics; Intelligent decision- making systems; Embedded Al overview; Case studies in IOT workshop">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-robot" style="margin-right:.4rem;color:#06b6d4"></i> Session about AI & ML </h4>
+                        <p>Students learning A l& ML applications in robotics; Intelligent decision- making systems; Embedded Al overview; Case studies in IOT workshop.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="images/pritimamsession.jpeg"
+                        alt="Students doing hands on practice and Mini Project Demonstration & Valedictory in IOT workshop">
+                    <div class="gallery-overlay">
+                        <h4><i class="fas fa-robot" style="margin-right:.4rem;color:#06b6d4"></i> Learning of Tinkercad software</h4>
+                        <p>Students learning about Tinkercad Simulation and about sensors and analog concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <h2 class="section-title reveal" style="text-align: left; margin-bottom: 0;">Upcoming <span class="gradient-text">Events</span></h2>
+                    <p class="section-sub reveal" style="text-align: left; margin-left: 0;">Register early — limited seats for hands-on sessions!</p>
+                </div>
+                <button id="add-event-btn" class="btn btn-primary" style="display: none;" onclick="showAddEventModal()">
+                    <i class="fas fa-plus"></i> Add Event
+                </button>
+            </div>
+            <div id="upcoming-events-container" class="grid-3">
+                <!-- Events will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT MODAL (ADMIN ONLY) -->
+    <div id="event-modal" class="auth-popup">
+        <div class="auth-box" style="width: 400px; max-width: 90%;">
+            <span class="close-btn" onclick="hideAddEventModal()">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 1.5rem;">Add New Event</h3>
+            <form id="add-event-form" onsubmit="handleAddEvent(event)">
+                <input type="text" name="title" placeholder="Event Title" required>
+                <textarea name="description" placeholder="Description" style="width: 100%; padding: 10px; border-radius: 8px; background: #1a1f2e; color: white; border: none; margin-bottom: 10px;"></textarea>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.8rem; opacity: 0.7;">Start Date/Time</label>
+                        <input type="datetime-local" name="startTime" required style="margin: 0;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.8rem; opacity: 0.7;">End Date/Time</label>
+                        <input type="datetime-local" name="endTime" required style="margin: 0;">
+                    </div>
+                </div>
+                <input type="text" name="timezone" placeholder="Timezone (e.g. IST (UTC+5:30))" value="IST (UTC+5:30)" required>
+                <input type="text" name="duration" placeholder="Duration (e.g. 2 Hours)" required>
+                <input type="text" name="seats" placeholder="Seats (e.g. 40 Seats)" required>
+                <input type="text" name="location" placeholder="Location or Virtual Link" required>
+                <input type="text" name="icon" placeholder="FontAwesome Icon (e.g. fas fa-microchip)" required>
+                <button type="submit">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PLANNED EVENTS -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title reveal">More <span class="gradient-text">Planned</span></h2>
+            <p class="section-sub reveal">Stay tuned — these events are being finalised.</p>
+            <div class="grid-2">
+                <div class="card reveal">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-print"></i></div>
+                        <div>
+                            <h3>3D Printing Workshop</h3><span class="badge"><i class="fas fa-calendar-alt"></i> Q3
+                                2026</span>
+                        </div>
+                    </div>
+                    <p>Learn CAD design with Fusion 360 and print your own robot parts.</p>
+                </div>
+                <div class="card reveal">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h3>Python for Robotics</h3><span class="badge"><i class="fas fa-calendar-alt"></i> Q3
+                                2026</span>
+                        </div>
+                    </div>
+                    <p>Crash course on Python for hardware control, computer vision, and simulation.</p>
+                </div>
+                <div class="card reveal">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-lightbulb"></i></div>
+                        <div>
+                            <h3>Innovation Hackathon</h3><span class="badge"><i class="fas fa-calendar-alt"></i> Q4
+                                2026</span>
+                        </div>
+                    </div>
+                    <p>24-hour hackathon — teams build working prototypes for real-world problems. Prizes worth ₹10k+.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+                        <div class="card-icon" style="margin-bottom:0"><i class="fas fa-helicopter"></i></div>
+                        <div>
+                            <h3>Drone Building Workshop</h3><span class="badge"><i class="fas fa-calendar-alt"></i> Q4
+                                2026</span>
+                        </div>
+                    </div>
+                    <p>Build, calibrate, and fly your own quadcopter — frame assembly, flight controllers, PID tuning.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAST EVENTS TIMELINE -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title reveal">Past <span class="gradient-text">Events</span></h2>
+            <p class="section-sub reveal">A look back at what we've accomplished.</p>
+            <div style="max-width:700px;margin:0 auto">
+                <div id="past-events-timeline" class="timeline reveal">
+                    <!-- Past events will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer section">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4><i class="fas fa-robot"></i> Robotics Club</h4>
+                    <p>Robotics Club of GEC West Champaran.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="about.html">About</a></p>
+                    <p><a href="achievements.html">Achievements</a></p>
+                    <p><a href="coordinators.html">Team</a></p>
+                    <p><a href="events.html">Events</a></p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+
+                     <p><i class="fas fa-map-marker-alt"></i> Room 13, Academic Block</p>
+
+                      <p><i class="fas fa-user-tie"></i> Faculty: Waquar Shahid</p>
+                    <p><i class="fas fa-phone"></i> 
+                    <a href="tel:+919973169917">+91 9973169917</a>
+                    </p>
+
+                      <p><i class="fas fa-user"></i> Co-ordinator: Rishabh Kumar Gupta</p>
+                     <p><i class="fas fa-phone"></i>
+                      <a href="tel:+917209680588">+91 7209680588</a>
+                     </p>
+                </div>
+                <div>
+                    <h4>College</h4>
+
+                      <p>🏫 Government Engineering College</p>
+                      <p>📍 West Champaran, Bihar</p>
+                      <p>🌐 <a href="https://gecwc.ac.in" target="_blank">gecwc.ac.in</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Robotics Club, GEC West Champaran</span>
+                <div class="socials"><a href="https://www.instagram.com/roboticsclubgec" target="_blank"><i class="fab fa-instagram"></i></a><a href="#"><i
+                            class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-github"></i></a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadEvents();
+            checkAdmin();
+        });
+
+        async function loadEvents() {
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3003' : '';
+            try {
+                const response = await fetch(`${API_BASE}/api/events`);
+                const events = await response.json();
+                
+                const upcomingContainer = document.getElementById('upcoming-events-container');
+                const pastTimeline = document.getElementById('past-events-timeline');
+                
+                upcomingContainer.innerHTML = '';
+                pastTimeline.innerHTML = '';
+
+                events.forEach(event => {
+                    const eventDate = new Date(event.date);
+                    const startTimeStr = event.startTime ? new Date(event.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+                    const endTimeStr = event.endTime ? new Date(event.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+                    const locationIcon = event.location.toLowerCase().includes('virtual') ? 'fas fa-video' : 'fas fa-map-marker-alt';
+
+                    if (event.status === 'past') {
+                        pastTimeline.innerHTML += `
+                            <div class="timeline-item reveal visible">
+                                <div class="date">${eventDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</div>
+                                <h3><i class="${event.icon}" style="margin-right: 0.5rem; color: var(--clr-accent);"></i> ${event.title}</h3>
+                                <p>${event.description}</p>
+                            </div>
+                        `;
+                    } else {
+                        upcomingContainer.innerHTML += `
+                            <div class="card reveal visible">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                                    <span class="badge"><i class="fas fa-calendar-alt"></i> ${eventDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
+                                    <span class="badge" style="background:rgba(16,185,129,.12);color:#10b981;border-color:rgba(16,185,129,.25)">
+                                        <i class="fas fa-circle"></i> Open
+                                    </span>
+                                </div>
+                                <div class="card-icon"><i class="${event.icon}"></i></div>
+                                <h3>${event.title}</h3>
+                                <p>${event.description}</p>
+                                <ul style="margin-top:1rem;color:var(--clr-text-dim);font-size:.9rem">
+                                    <li><i class="fas fa-clock" style="color:var(--clr-accent);margin-right:.4rem"></i> ${event.duration} (${startTimeStr} - ${endTimeStr})</li>
+                                    <li style="font-size: 0.75rem; opacity: 0.8;"><i class="fas fa-globe" style="color:var(--clr-accent);margin-right:.4rem"></i> ${event.timezone || 'IST (UTC+5:30)'}</li>
+                                    <li><i class="fas fa-users" style="color:var(--clr-accent);margin-right:.4rem"></i> ${event.seats}</li>
+                                    <li><i class="${locationIcon}" style="color:var(--clr-accent);margin-right:.4rem"></i> ${event.location}</li>
+                                </ul>
+                            </div>
+                        `;
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading events:', error);
+            }
+        }
+
+        function checkAdmin() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.role === 'admin') {
+                document.getElementById('add-event-btn').style.display = 'inline-flex';
+            }
+        }
+
+        function showAddEventModal() {
+            document.getElementById('event-modal').style.display = 'flex';
+        }
+
+        function hideAddEventModal() {
+            document.getElementById('event-modal').style.display = 'none';
+        }
+
+        async function handleAddEvent(event) {
+            event.preventDefault();
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user || user.role !== 'admin') return alert('Unauthorized');
+
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            data.role = 'admin';
+            data.date = data.startTime.split('T')[0]; // Extract date for status calculation
+
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3003' : '';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/events`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    hideAddEventModal();
+                    event.target.reset();
+                    loadEvents();
+                } else {
+                    const error = await response.json();
+                    alert(error.message || 'Failed to add event');
+                }
+            } catch (error) {
+                alert('Server error');
+            }
+        }
+    </script>
+</body>
+
+</html>

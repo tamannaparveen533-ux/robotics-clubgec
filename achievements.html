@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Achievements of the Robotics Club at GEC West Champaran — Science Mela state-level winners and more.">
+    <title>Achievements | Robotics Club – GEC West Champaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ---- Achievement Page Animations ---- */
+        @keyframes shimmerGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(99, 102, 241, .3), 0 0 60px rgba(139, 92, 246, .1);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(99, 102, 241, .5), 0 0 80px rgba(139, 92, 246, .25);
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(420px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: shimmerGlow 3s ease-in-out infinite;
+            border: 3px solid transparent;
+            background-image: linear-gradient(var(--clr-card), var(--clr-card)), var(--clr-gradient);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            transition: transform .6s var(--ease);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .confetti-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .confetti {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall linear infinite;
+        }
+
+        .trophy-pulse {
+            position: relative;
+            display: inline-block;
+        }
+
+        .trophy-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid var(--clr-accent);
+            animation: pulseRing 2s ease-out infinite;
+        }
+
+        .slide-left.visible {
+            animation: slideInLeft .8s var(--ease) both;
+        }
+
+        .slide-right.visible {
+            animation: slideInRight .8s var(--ease) both;
+        }
+
+        .scale-in.visible {
+            animation: scaleIn .7s var(--ease) both;
+        }
+
+        .delay-1 {
+            animation-delay: .15s !important;
+        }
+
+        .delay-2 {
+            animation-delay: .3s !important;
+        }
+
+        .delay-3 {
+            animation-delay: .45s !important;
+        }
+
+        .delay-4 {
+            animation-delay: .6s !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo"><span class="icon"><i class="fas fa-robot"></i></span> Robotics Club</a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="coordinators.html">Team</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle"
+                aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="hero-bg"></div>
+        <div class="particles"><span
+                style="left:15%;top:25%"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="container">
+            <h1>Our <span class="gradient-text">Achievements</span></h1>
+            <p>Celebrating milestones that inspire the next generation of engineers.</p>
+        </div>
+    </section>
+
+    <!-- FEATURED ACHIEVEMENT -->
+    <section class="section">
+        <div class="container">
+            <div class="achievement-banner reveal" style="flex-direction:column;text-align:center;padding:4rem 3rem">
+                <div class="trophy-pulse" style="font-size:5rem;margin-bottom:1rem">🏆</div>
+                <div class="content">
+                    <span class="badge"
+                        style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25);margin-bottom:1rem;display:inline-flex"><i
+                            class="fas fa-star"></i> Flagship Achievement</span>
+                    <h3 style="font-size:clamp(1.4rem,4vw,2rem);margin-top:.5rem">State-Level Science Mela Winners</h3>
+                    <p style="max-width:640px;margin:1rem auto 0">
+                        Students of the <strong>2024 batch</strong> from Government Engineering College West Champaran
+                        made history by winning the <strong>Science Mela at the state level</strong>. Their innovative
+                        robotics project showcased the ingenuity and dedication fostered by our club.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WINNERS PHOTO SHOWCASE -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title reveal">The Winning <span class="gradient-text">Moment</span></h2>
+            <p class="section-sub reveal">Our students lifting the trophy at the Bihar State Science Mela — a proud day
+                for GEC West Champaran.</p>
+
+            <div style="max-width:820px;margin:0 auto;position:relative">
+                <!-- Confetti animation -->
+                <div class="confetti-container">
+                    <div class="confetti"
+                        style="left:5%;background:#6366f1;animation-duration:3.5s;animation-delay:0s;width:10px;height:6px">
+                    </div>
+                    <div class="confetti"
+                        style="left:15%;background:#f59e0b;animation-duration:4s;animation-delay:.4s;border-radius:50%">
+                    </div>
+                    <div class="confetti"
+                        style="left:28%;background:#10b981;animation-duration:3.2s;animation-delay:.8s"></div>
+                    <div class="confetti"
+                        style="left:42%;background:#ef4444;animation-duration:3.8s;animation-delay:.2s;width:6px;height:10px">
+                    </div>
+                    <div class="confetti"
+                        style="left:56%;background:#8b5cf6;animation-duration:4.2s;animation-delay:.6s;border-radius:50%;width:7px;height:7px">
+                    </div>
+                    <div class="confetti"
+                        style="left:70%;background:#06b6d4;animation-duration:3.4s;animation-delay:1s"></div>
+                    <div class="confetti"
+                        style="left:82%;background:#f59e0b;animation-duration:3.9s;animation-delay:.3s;width:10px;height:5px">
+                    </div>
+                    <div class="confetti"
+                        style="left:92%;background:#6366f1;animation-duration:4.1s;animation-delay:.7s;border-radius:50%">
+                    </div>
+                </div>
+
+                <!-- Photo with animated glow -->
+                <div class="photo-frame reveal scale-in">
+                    <img src="images/science-mela-winners.png"
+                        alt="GEC West Champaran students winning the Science Mela at state level with trophies and award plaques">
+                    <div
+                        style="position:absolute;bottom:0;left:0;right:0;padding:1.8rem 2rem;background:linear-gradient(to top,rgba(11,14,23,.95) 40%,transparent)">
+                        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                            <span class="badge"
+                                style="background:rgba(245,158,11,.15);color:#f59e0b;border-color:rgba(245,158,11,.3)"><i
+                                    class="fas fa-trophy"></i> State Winner</span>
+                            <span class="badge"><i class="fas fa-calendar"></i> 2024 Batch</span>
+                            <span class="badge"
+                                style="background:rgba(16,185,129,.12);color:#10b981;border-color:rgba(16,185,129,.25)"><i
+                                    class="fas fa-medal"></i> Science Mela</span>
+                        </div>
+                        <p style="color:rgba(255,255,255,.8);font-size:.95rem;margin-top:.8rem">Our proud winners
+                            displaying their trophies and award plaques at the Bihar State Science Mela ceremony.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENT DETAILS -->
+    <section class="section" style="padding-top:0">
+        <div class="container grid-2" style="gap:3rem;align-items:start">
+            <div class="reveal">
+                <h2
+                    style="font-family:var(--ff-heading);font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:var(--clr-heading);margin-bottom:1.2rem">
+                    <i class="fas fa-medal" style="color:var(--clr-accent);margin-right:.5rem"></i> The Science Mela
+                    Victory
+                </h2>
+                <p style="margin-bottom:1rem">
+                    The Bihar State Science Mela is one of the most prestigious inter-college competitions in the state.
+                    Participating colleges showcase their best student innovations across categories including robotics,
+                    IoT, and green energy.
+                </p>
+                <p style="margin-bottom:1rem">
+                    Our team presented an <strong style="color:var(--clr-accent)">autonomous navigation robot</strong>
+                    capable of real-time obstacle detection and path planning — built entirely in our club room with
+                    off-the-shelf components and custom firmware.
+                </p>
+                <p>
+                    The judges commended the project for its practical applicability, clean engineering, and the team's
+                    deep understanding of control systems. This win put GEC West Champaran on the state's engineering
+                    map.
+                </p>
+            </div>
+            <div>
+                <div class="card reveal" style="margin-bottom:1.5rem;text-align:center;padding:2rem">
+                    <div style="font-size:4rem;margin-bottom:.5rem">🥇</div>
+                    <h3>1st Place</h3>
+                    <p>State-Level Science Mela, Bihar</p>
+                </div>
+                <div class="grid-2" style="gap:1rem">
+                    <div class="card reveal" style="text-align:center;padding:1.5rem">
+                        <h3
+                            style="font-size:1.8rem;background:var(--clr-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            2024</h3>
+                        <p style="font-size:.85rem">Batch Year</p>
+                    </div>
+                    <div class="card reveal" style="text-align:center;padding:1.5rem">
+                        <h3
+                            style="font-size:1.8rem;background:var(--clr-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            50+</h3>
+                        <p style="font-size:.85rem">Colleges Competed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS TIMELINE -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title reveal">Achievement <span class="gradient-text">Timeline</span></h2>
+            <p class="section-sub reveal">From club founding to state victories — our journey so far and goals ahead.
+            </p>
+
+            <div style="max-width:700px;margin:0 auto">
+                <div class="timeline reveal">
+                    <div class="timeline-item">
+                        <div class="date">2024</div>
+                        <h3>🏆 Science Mela State-Level Win</h3>
+                        <p>Our 2024 batch students won the state-level Science Mela with an autonomous robot project,
+                            bringing glory to GEC West Champaran.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="date">2024</div>
+                        <h3>📦 First Arduino Bootcamp</h3>
+                        <p>Organized a two-day bootcamp introducing 40+ students to Arduino programming and sensor
+                            integration.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="date">2023</div>
+                        <h3>🚀 Club Officially Formed</h3>
+                        <p>The Robotics Club was formally established under the guidance of Faculty Incharge Waquar
+                            Ahmad with Room 13 designated as the club room.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="date">Upcoming</div>
+                        <h3>🎯 National-Level Competition</h3>
+                        <p>Targeting participation in IIT Robotics Fest and Smart India Hackathon to gain national-level
+                            exposure.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="date">Upcoming</div>
+                        <h3>🤝 Industry Collaborations</h3>
+                        <p>Planning partnerships with robotics startups and companies for internship and mentorship
+                            opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BADGES SECTION -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title reveal">Badges of <span class="gradient-text">Honor</span></h2>
+            <div class="grid-4" style="margin-top:2.5rem">
+                <div class="card reveal" style="text-align:center;padding:2rem">
+                    <div style="font-size:3rem;margin-bottom:.8rem">🏅</div>
+                    <h3 style="font-size:1rem">State Mela Winner</h3>
+                </div>
+                <div class="card reveal" style="text-align:center;padding:2rem">
+                    <div style="font-size:3rem;margin-bottom:.8rem">⚡</div>
+                    <h3 style="font-size:1rem">Innovation Hub</h3>
+                </div>
+                <div class="card reveal" style="text-align:center;padding:2rem">
+                    <div style="font-size:3rem;margin-bottom:.8rem">🔬</div>
+                    <h3 style="font-size:1rem">Research Driven</h3>
+                </div>
+                <div class="card reveal" style="text-align:center;padding:2rem">
+                    <div style="font-size:3rem;margin-bottom:.8rem">🤖</div>
+                    <h3 style="font-size:1rem">Maker Community</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer section">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4><i class="fas fa-robot"></i> Robotics Club</h4>
+                    <p>Robotics Club of Government Engineering College West Champaran. Building innovators since day
+                        one.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="achievements.html">Achievements</a></p>
+                    <p><a href="coordinators.html">Team</a></p>
+                    <p><a href="events.html">Events</a></p>
+                </div>
+                <div>
+                     <h4>Contact</h4>
+
+                     <p><i class="fas fa-map-marker-alt"></i> Room 13, Academic Block</p>
+
+                      <p><i class="fas fa-user-tie"></i> Faculty: Waquar Shahid</p>
+                    <p><i class="fas fa-phone"></i> 
+                    <a href="tel:+919973169917">+91 9973169917</a>
+                    </p>
+
+                      <p><i class="fas fa-user"></i> Co-ordinator: Rishabh Kumar Gupta</p>
+                     <p><i class="fas fa-phone"></i>
+                      <a href="tel:+917209680588">+91 7209680588</a>
+                     </p>
+                </div>
+                <div>
+                    <h4>College</h4>
+
+         <p>🏫 Government Engineering College</p>
+         <p>📍 West Champaran, Bihar</p>
+         <p>🌐 <a href="https://gecwc.ac.in" target="_blank">gecwc.ac.in</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Robotics Club, GEC West Champaran</span>
+                <div class="socials">
+                    <a href="https://www.instagram.com/roboticsclubgec" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

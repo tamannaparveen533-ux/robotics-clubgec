@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Portal | Robotics Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background: var(--clr-bg);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .auth-page-wrapper {
+            position: relative;
+            z-index: 1;
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+
+        .hero-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08), transparent 40%),
+                var(--clr-bg);
+        }
+
+        .hero-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+        }
+
+        .auth-container { 
+            max-width: 480px; 
+            margin: 0 auto; 
+            position: relative; 
+            padding: 0 1.5rem;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #page-title {
+            font-family: var(--ff-heading);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 0.8rem;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            line-height: 1.2;
+        }
+
+        #page-subtitle {
+            color: var(--clr-text-dim);
+            max-width: 480px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .auth-card { 
+            background: rgba(26, 34, 53, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2.5rem; 
+            border-radius: 28px; 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            margin-top: 2rem; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--clr-gradient);
+            opacity: 0.8;
+        }
+        
+        /* Role Switcher Styles */
+        .role-switcher { 
+            display: flex; 
+            background: rgba(15, 23, 42, 0.8); 
+            border-radius: 100px; 
+            padding: 6px; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: fit-content;
+            min-width: 280px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .role-btn { 
+            flex: 1; 
+            padding: 0.75rem 1.2rem; 
+            border-radius: 100px; 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            color: var(--clr-text-dim); 
+            background: transparent; 
+            cursor: pointer; 
+            transition: all 0.4s var(--ease);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-btn i {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .role-btn:hover:not(.active) {
+            color: var(--clr-text);
+        }
+
+        .role-btn:hover i {
+            transform: translateY(-2px);
+        }
+
+        .role-btn.active { 
+            color: #fff; 
+            background: var(--clr-gradient);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); 
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--clr-text-dim);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label i {
+            color: var(--clr-accent);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-family: var(--ff-body);
+            font-size: 0.95rem;
+            transition: all 0.3s var(--ease);
+        }
+
+        .form-group input:focus {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: var(--clr-accent);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 16px;
+            font-weight: 700;
+            font-family: var(--ff-heading);
+            letter-spacing: 1px;
+            font-size: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .auth-form { 
+            display: none; 
+            animation: slideUpFade 0.5s var(--ease) forwards; 
+        }
+
+        .auth-form.active { 
+            display: block; 
+        }
+        
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-footer { 
+            text-align: center; 
+            margin-top: 2rem; 
+            color: var(--clr-text-dim); 
+            font-size: 0.95rem; 
+        }
+
+        .auth-footer a { 
+            color: var(--clr-accent); 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-left: 0.4rem;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .auth-footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--clr-accent);
+            transition: width 0.3s ease;
+        }
+
+        .auth-footer a:hover::after {
+            width: 100%;
+        }
+
+        #message-box { 
+            margin-top: 1.5rem; 
+            text-align: center; 
+            font-size: 0.9rem; 
+            font-weight: 600;
+            padding: 1rem;
+            border-radius: 14px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card { padding: 1.8rem; }
+            #page-title { font-size: 2.5rem; }
+            .auth-page-wrapper { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body class="bg-dark">
+    <!-- BACKGROUND ELEMENTS -->
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="particles">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo"><span class="icon"><i class="fas fa-robot"></i></span> Robotics Club</a>
+            <button class="nav-toggle" id="nav-toggle">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page-wrapper">
+        <div class="container">
+            <div class="header-section reveal visible">
+                <div class="hero-badge" style="margin: 0 auto 1.2rem;">
+                    <span class="dot"></span> Secure Authentication
+                </div>
+                <h1 id="page-title">Welcome <span class="gradient-text">Back</span></h1>
+                <p id="page-subtitle">Access the Robotics Club portal for members and administrators.</p>
+            </div>
+
+            <div class="auth-container">
+                <!-- ROLE SWITCHER -->
+                <div class="role-switcher reveal visible">
+                    <button id="student-tab" class="role-btn active" onclick="setRole('student')">
+                        <i class="fas fa-user-graduate"></i> Student
+                    </button>
+                    <button id="admin-tab" class="role-btn" onclick="setRole('admin')">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </button>
+                </div>
+
+                <div class="auth-card reveal visible">
+                    <!-- LOGIN FORM -->
+                    <form id="login-form" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" name="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" name="password" placeholder="Enter your password" required>
+                        </div>
+                        <div style="text-align: right; margin-bottom: 1.5rem;">
+                            <a href="#" onclick="forgotPassword()" style="font-size: 0.85rem; color: var(--clr-text-dim); transition: color 0.3s; text-decoration: none;">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+
+                    <!-- SIGNUP FORM (STUDENT ONLY) -->
+                    <form id="signup-form" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" name="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-graduation-cap"></i> Branch & Year</label>
+                            <input type="text" name="branch" placeholder="e.g. CSE, 2nd Year">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" name="password" placeholder="Min. 6 characters" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="background: var(--clr-gradient2);">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+
+                    <div id="message-box"></div>
+                </div>
+
+                <!-- TOGGLE FOOTER -->
+                <p class="auth-footer" id="auth-switch-area">
+                    New to the club? <a onclick="switchTab('signup')">Create Account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3003' : '';
+        let currentRole = 'student';
+        let currentAuthType = 'login';
+
+        // Navbar toggle logic
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('open');
+                navLinks.classList.toggle('open');
+            });
+        }
+
+        window.setRole = (role) => {
+            currentRole = role;
+            const studentTab = document.getElementById('student-tab');
+            const adminTab = document.getElementById('admin-tab');
+            const switchArea = document.getElementById('auth-switch-area');
+            const pageTitle = document.getElementById('page-title');
+            const pageSubtitle = document.getElementById('page-subtitle');
+            const msgBox = document.getElementById('message-box');
+
+            msgBox.style.display = 'none';
+
+            if (role === 'admin') {
+                studentTab.classList.remove('active');
+                adminTab.classList.add('active');
+                switchArea.style.display = 'none'; 
+                pageTitle.innerHTML = `Admin <span class="gradient-text">Portal</span>`;
+                pageSubtitle.textContent = "Secure access for authorized Robotics Club administrators only.";
+                switchTab('login'); 
+            } else {
+                adminTab.classList.remove('active');
+                studentTab.classList.add('active');
+                switchArea.style.display = 'block'; 
+                pageTitle.innerHTML = `Welcome <span class="gradient-text">Back</span>`;
+                pageSubtitle.textContent = "Login to access member-only resources and updates.";
+            }
+        };
+
+        window.switchTab = (type) => {
+            currentAuthType = type;
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const switchArea = document.getElementById('auth-switch-area');
+            const msgBox = document.getElementById('message-box');
+
+            msgBox.style.display = 'none';
+
+            if (type === 'signup') {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+                switchArea.innerHTML = `Already have an account? <a onclick="switchTab('login')">Login</a>`;
+            } else {
+                signupForm.classList.remove('active');
+                loginForm.classList.add('active');
+                switchArea.innerHTML = `Don't have an account? <a onclick="switchTab('signup')">Sign Up</a>`;
+            }
+        };
+
+        window.handleAuth = async (event, type) => {
+            event.preventDefault();
+            const msgBox = document.getElementById('message-box');
+            msgBox.style.display = 'block';
+            msgBox.style.background = 'rgba(255, 255, 255, 0.05)';
+            msgBox.style.color = 'var(--clr-text)';
+            msgBox.textContent = 'Processing security verification...';
+
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            data.role = currentRole;
+
+            try {
+                const response = await fetch(`${API_BASE}/${type}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    msgBox.style.background = 'rgba(16, 185, 129, 0.1)';
+                    msgBox.style.color = '#10b981';
+                    msgBox.textContent = result.message;
+                    if (result.redirect) {
+                        setTimeout(() => window.location.href = result.redirect, 1000);
+                    }
+                } else {
+                    msgBox.style.background = 'rgba(239, 68, 68, 0.1)';
+                    msgBox.style.color = '#ef4444';
+                    msgBox.textContent = result.message || 'Verification failed.';
+                }
+            } catch (e) {
+                msgBox.style.background = 'rgba(239, 68, 68, 0.1)';
+                msgBox.style.color = '#ef4444';
+                msgBox.textContent = 'Network error. Ensure server is active.';
+            }
+        };
+
+        window.forgotPassword = () => {
+            alert("Password reset functionality coming soon.");
+        };
+    </script>
+</body>
+</html>

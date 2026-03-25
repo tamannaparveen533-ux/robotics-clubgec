@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Robotics Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .dashboard-container { max-width: 1000px; margin: 60px auto; padding: 2rem; }
+        .profile-header { background: var(--clr-card); padding: 3rem; border-radius: var(--radius-lg); border: 1px solid var(--clr-border); display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; }
+        .profile-avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--clr-gradient); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff; }
+        .profile-info h1 { margin-bottom: 0.5rem; }
+        .event-card { background: var(--clr-card); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--clr-border); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        #loader { position: fixed; inset: 0; background: var(--clr-bg); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+    </style>
+</head>
+<body class="bg-dark">
+    <div id="loader"><h3 class="gradient-text">Loading Profile...</h3></div>
+
+    <div class="container" id="dashboard-ui" style="display: none;">
+        <div class="dashboard-container">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 class="gradient-text"><i class="fas fa-robot"></i> Member Portal</h2>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </header>
+
+            <div class="profile-header">
+                <div class="profile-avatar" id="user-initial">?</div>
+                <div class="profile-info">
+                    <h1 id="user-name">Student Name</h1>
+                    <p class="text-dim" id="user-email">email@example.com</p>
+                    <span class="badge" id="user-branch">CSE, 2nd Year</span>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 3rem;">
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3><i class="fas fa-qrcode"></i> Smart Attendance</h3>
+                        <p class="text-dim">Mark your daily presence in the Robotics Lab. Remember to scan the QR code in Room 13.</p>
+                    </div>
+                    <a id="attendance-link" href="#" class="btn btn-primary" style="margin-top: 1.5rem; justify-content: center;">
+                        <i class="fas fa-check-circle"></i> Mark Presence
+                    </a>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-certificate"></i> Certificates</h3>
+                    <p class="text-dim">Download your workshop completion certificates and appreciation letters.</p>
+                    <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%; cursor: not-allowed; opacity: 0.5;">No Certificates Yet</button>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem;">Registered Events</h3>
+            <div id="events-list">
+                <p class="text-dim">You haven't registered for any events yet. Check out the <a href="events.html" class="accent">Events page</a>!</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3003' : '';
+
+        async function checkAuth() {
+            try {
+                const res = await fetch(`${API_BASE}/api/check-session`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.user.role !== 'student') {
+                        window.location.href = 'dashboard.html';
+                        return;
+                    }
+                    loadProfile();
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } catch (e) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_BASE}/api/student/profile`);
+                const profile = await res.json();
+                
+                document.getElementById('user-name').textContent = profile.name;
+                document.getElementById('user-email').textContent = profile.email;
+                document.getElementById('user-branch').textContent = profile.branch || 'Robotics Enthusiast';
+                document.getElementById('user-initial').textContent = profile.name.charAt(0).toUpperCase();
+                
+                // Set today's attendance link
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('attendance-link').href = `attendance.html?date=${today}`;
+                
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('dashboard-ui').style.display = 'block';
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        window.logout = async () => {
+            await fetch(`${API_BASE}/logout`, { method: 'POST' });
+            window.location.href = 'login.html';
+        };
+
+        checkAuth();
+    </script>
+</body>
+</html>

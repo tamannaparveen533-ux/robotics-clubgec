@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | Robotics Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .attendance-card { max-width: 450px; margin: 100px auto; padding: 30px; background: var(--clr-card); border-radius: var(--radius-md); text-align: center; }
+        .status-msg { margin-top: 20px; padding: 10px; border-radius: 8px; display: none; }
+        .status-success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .status-error { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+    </style>
+</head>
+<body class="bg-dark">
+    <div class="container">
+        <div class="attendance-card reveal visible">
+            <h2 class="gradient-text"><i class="fas fa-robot"></i> Robotics Club Attendance</h2>
+            <p id="date-display" class="text-dim"></p>
+            <hr style="margin: 20px 0; opacity: 0.1;">
+            
+            <div id="attendance-form-container">
+                <form id="attendance-form">
+                    <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" required></div>
+                    <div class="form-group"><label for="roll">Roll Number</label><input type="text" id="roll" required></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Mark Attendance</button>
+                </form>
+            </div>
+            <div id="status-display" class="status-msg"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, collection, addDoc, getDocs, query, where } from './firebase.js';
+
+        const form = document.getElementById('attendance-form');
+        const statusDisplay = document.getElementById('status-display');
+        const dateDisplay = document.getElementById('date-display');
+        const formContainer = document.getElementById('attendance-form-container');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const qrDate = urlParams.get('date');
+        const today = new Date().toISOString().split('T')[0];
+
+        dateDisplay.innerText = `Attendance Date: ${qrDate || 'N/A'}`;
+
+        function showStatus(msg, isError = false) {
+            statusDisplay.innerText = msg;
+            statusDisplay.className = `status-msg ${isError ? 'status-error' : 'status-success'}`;
+            statusDisplay.style.display = 'block';
+            if(isError) formContainer.style.display = 'block'; else formContainer.style.display = 'none';
+        }
+
+        if (!qrDate || qrDate !== today) {
+            showStatus("Invalid or Expired QR Code", true);
+            formContainer.style.display = 'none';
+        } else {
+            const hour = new Date().getHours();
+            if (hour < 9 || hour >= 17) { // 9 AM to 5 PM
+                showStatus("Attendance is only allowed between 9:00 AM and 5:00 PM", true);
+                formContainer.style.display = 'none';
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const roll = document.getElementById('roll').value.trim();
+
+            try {
+                const studentQuery = query(collection(db, "students"), where("name", "==", name), where("roll", "==", roll));
+                const studentSnap = await getDocs(studentQuery);
+                if (studentSnap.empty) return showStatus("Student not found. Only registered members can attend.", true);
+
+                const studentData = studentSnap.docs[0].data();
+
+                const duplicateQuery = query(collection(db, "attendance"), where("roll", "==", roll), where("date", "==", today));
+                const duplicateSnap = await getDocs(duplicateQuery);
+                if (!duplicateSnap.empty) return showStatus("You have already marked your attendance for today!", true);
+
+                await addDoc(collection(db, "attendance"), {
+                    ...studentData,
+                    date: today,
+                    time: new Date().toLocaleTimeString()
+                });
+
+                showStatus(`Success! Attendance marked for ${studentData.name} at ${new Date().toLocaleTimeString()}`);
+
+            } catch (err) { showStatus("An error occurred. Please try again.", true); }
+        });
+    </script>
+</body>
+</html>
